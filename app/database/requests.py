@@ -11,6 +11,10 @@ async def set_user(tg_id):
             session.add(User(tg_id = tg_id))
             await session.commit()
 
+async def get_categories():
+    async with async_session() as session:
+        return await session.scalars(select(Category))
+
 
 
 
